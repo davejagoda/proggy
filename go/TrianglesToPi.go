@@ -29,18 +29,18 @@ import "math"
 // S(n) = sqrt ( 2 - 2 * sqrt (1 - S(n-1)^2 ) )
 
 func main() {
-    const DEGREES_IN_CIRCLE = 360
-    const SIDES_PER_ITERATION = 6
-    const R = 1 // unit circle
-    fmt.Println("Triangles to π")
-    numSides := SIDES_PER_ITERATION
-    theta := float64(DEGREES_IN_CIRCLE) / float64(numSides)
-    side := float64(R)
-    for i := 0; i <= 20; i++ {
-        fmt.Printf("i:%2d number of sides:%32d theta:%33.30f length of side:%33.30f pi:%63.60f\n",
-	    i,numSides,theta,side,side*float64(numSides/2));
-	numSides = numSides * 2
-	theta = float64(DEGREES_IN_CIRCLE) / float64(numSides)
-	side = math.Sqrt(float64(float64(2) - float64(2) * math.Sqrt(float64(1) - (float64(side * side) / float64(4) ) ) ) )
-    }
+	const DEGREES_IN_CIRCLE = 360
+	const SIDES_PER_ITERATION = 6
+	const R = 1 // unit circle
+	fmt.Println("Triangles to π")
+	numSides := SIDES_PER_ITERATION
+	theta := float64(DEGREES_IN_CIRCLE) / float64(numSides)
+	side := float64(R)
+	for i := 0; i <= 20; i++ {
+		fmt.Printf("i:%2d number of sides:%32d theta:%33.30f length of side:%33.30f pi:%63.60f\n",
+			i, numSides, theta, side, side*float64(numSides/2))
+		numSides = numSides * 2
+		theta = float64(DEGREES_IN_CIRCLE) / float64(numSides)
+		side = math.Sqrt(float64(float64(2) - float64(2)*math.Sqrt(float64(1)-(float64(side*side)/float64(4)))))
+	}
 }
