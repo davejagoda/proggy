@@ -107,10 +107,10 @@ func main() {
 	}
 	n := os.Args[2:]
 	fmt.Printf("r: %d\n", r)
-	fmt.Println("set: ", n)
-	fmt.Println("set size: ", len(n))
+	fmt.Println("set:", n)
+	fmt.Println("set size:", len(n))
 	c := combinations.Combinations(n, r)
-	fmt.Println("combinations size: ", len(c))
+	fmt.Println("combinations size:", len(c))
 	fmt.Println("combinations")
 	for _, cc := range c {
 		fmt.Println(cc)
