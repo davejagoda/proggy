@@ -114,6 +114,8 @@ func main() {
 	for i != 0 {
 		i, s = get_next_combination(i, n, r, false)
 		//		fmt.Println("calling", i, s)
-		fmt.Println(s)
+		if len(s) > 0 {
+			fmt.Println(s)
+		}
 	}
 }
