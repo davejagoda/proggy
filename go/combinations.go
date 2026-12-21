@@ -20,7 +20,6 @@ import (
 	"fmt"
 	"github.com/mxschmitt/golang-combinations"
 	"log"
-	"math/bits"
 	"os"
 	"strconv"
 )
@@ -52,50 +51,10 @@ full subset as:
 14	=	1110	=>	DCB-	=>	{"B", "C", "D"}
 15	=	1111	=>	DCBA	=>	{"A", "B", "C", "D"}
 
-   The downside of the Golang combinations approach is you need enough
-   memory to hold the whole set.
+   The downside of this approach is you need to create the whole set
+   before you can get any results.
 
-   This approach is more like a generator, just returning the next
-   combination.
 */
-
-func get_next_combination(index int, n []string, r int, verbose bool) (position int, subset []string) {
-	if 0 == index {
-		return index, subset
-	}
-	// index of set in powerset
-	// n is set (as list) of values
-	cardinality := uint(len(n))
-	// cardinality is the number of elements in the set
-	// Go through all possible combinations of objects
-	// from index (only first object in subset) to 2^cardinality
-	for subsetBits := index; subsetBits < (1 << cardinality); subsetBits++ {
-		if verbose {
-			fmt.Printf("subsetBits:%d 1s:%d\n", subsetBits, bits.OnesCount(uint(subsetBits)))
-		}
-		if bits.OnesCount(uint(subsetBits)) == r {
-			// this has the right bits set, return it
-			if verbose {
-				fmt.Printf("found one: %04b %2d\n", subsetBits, subsetBits)
-			}
-			for k := uint(0); k < cardinality; k++ {
-				// checks if k is contained in subset
-				// by checking if bit 'k' is set in subsetBits
-				if (subsetBits>>k)&1 == 1 {
-					// add k to subset
-					if verbose {
-						fmt.Println(n[k])
-					}
-					subset = append(subset, n[k])
-				}
-			}
-			subsetBits++
-			return subsetBits, subset
-		}
-	}
-	// couldn't find any more combinations
-	return 0, subset
-}
 
 func main() {
 	if len(os.Args) < 3 {
@@ -114,14 +73,5 @@ func main() {
 	fmt.Println("combinations")
 	for _, cc := range c {
 		fmt.Println(cc)
-	}
-	//	fmt.Println(c)
-	fmt.Println("func get_next_combination")
-	i := -1
-	var s []string
-	for i != 0 {
-		i, s = get_next_combination(i, n, r, false)
-		//		fmt.Println("calling", i, s)
-		fmt.Println(s)
 	}
 }
