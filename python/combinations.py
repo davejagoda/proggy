@@ -28,4 +28,4 @@ print(f"r: {r}")
 print(f"set: {n}")
 print(f"set size: {len(n)}")
 for combination in itertools.combinations(n, r):
-    print(combination)
+    print(" ".join(combination))

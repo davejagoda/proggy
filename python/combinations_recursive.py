@@ -31,4 +31,4 @@ if "__main__" == __name__:
     print(f"set: {n}")
     print(f"set size: {len(n)}")
     for combination in choose(n, r):
-        print(tuple(combination))
+        print(" ".join(combination))
